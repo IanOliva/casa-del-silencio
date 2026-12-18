@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "JMH-Typewriter";
+  src: url("assets/fonts/JMH-Typewriter.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.font-typewriter {
+  font-family: "JMH-Typewriter", monospace;
+  color: #000000;
+  text-shadow: 1px 1px 2px rgba(78, 57, 5, 0.7);
+  filter: blur(0.3px);
+  letter-spacing: 0.5px;
+line-height: 1.45;
+  animation: eeriePulse 6s ease-in-out infinite;
+}
+
+@keyframes eeriePulse {
+  0%, 100% { opacity: 0.93; }
+  50% { opacity: 0.85; }
+}
+
+.font-typewriter::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('/src/assets/ink-blots.png');
+  opacity: 0.18;
+  mix-blend-mode: darken;
+  pointer-events: none;
+}
+
+.login-form{
+  background-image: url("/src/assets/login-paper.png");
+  background-size: cover;
+  background-position: center;
+  /* sombras */
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 1), 0 0 45px rgba(0, 0, 0, 0.8);
+  filter: brightness(0.88) contrast(1.1);
+  
+}
+
+.book-cover {
+  background-image: url("/src/assets/book-cover.jpg");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 2rem;
+  color: #f8f1e1;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.9);
+  border-radius: 8px;
+
+  /* sombras */
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 1), 0 0 45px rgba(0, 0, 0, 0.8);
+  filter: brightness(0.88) contrast(1.1);
+}
