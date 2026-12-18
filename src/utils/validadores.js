@@ -19,13 +19,13 @@ export function validarCliente({ nombre = "", email = "" } = {}) {
   } else if (nombreLimpio.length > LIMITES.nombreMax) {
     errores.nombre = `El nombre no puede superar los ${LIMITES.nombreMax} caracteres.`;
   } else if (!REGEX_NOMBRE.test(nombreLimpio)) {
-    errores.nombre = "El nombre solo puede contener letras, espacios, apostrofes, puntos y guiones.";
+    errores.nombre = "El nombre solo puede contener letras, espacios, apóstrofes, puntos y guiones.";
   }
 
   if (!emailLimpio) {
-    errores.email = "Ingresa tu email.";
+    errores.email = "Ingresá tu email.";
   } else if (emailLimpio.length > LIMITES.emailMax || !REGEX_EMAIL.test(emailLimpio)) {
-    errores.email = "Ingresa un email valido.";
+    errores.email = "Ingresá un email válido.";
   }
 
   return {
@@ -36,7 +36,7 @@ export function validarCliente({ nombre = "", email = "" } = {}) {
 }
 
 export function validarJugadores(jugadores, tour) {
-  if (!Number.isInteger(jugadores)) return "Indica la cantidad de jugadores.";
+  if (!Number.isInteger(jugadores)) return "Indicá la cantidad de jugadores.";
   if (jugadores < tour.jugadoresMin || jugadores > tour.jugadoresMax) {
     return `Este tour admite entre ${tour.jugadoresMin} y ${tour.jugadoresMax} jugadores.`;
   }
@@ -44,7 +44,7 @@ export function validarJugadores(jugadores, tour) {
 }
 
 export function validarTurno({ fecha, hora }) {
-  if (!esFechaISO(fecha)) return "Selecciona una fecha valida.";
-  if (!esHoraHHMM(hora)) return "Selecciona un horario valido.";
+  if (!esFechaISO(fecha)) return "Seleccioná una fecha válida.";
+  if (!esHoraHHMM(hora)) return "Seleccioná un horario válido.";
   return null;
 }

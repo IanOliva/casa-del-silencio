@@ -80,14 +80,14 @@ export function createReservasService({
 
     const { minima, maxima } = rangoFechas();
     if (fecha < minima || fecha > maxima) {
-      return fallo(CODIGOS_ERROR.VALIDACION, { turno: "La fecha elegida esta fuera del rango reservable." });
+      return fallo(CODIGOS_ERROR.VALIDACION, { turno: "La fecha elegida está fuera del rango reservable." });
     }
 
     // Se revalida contra la grilla real: no se confia en lo que muestre la UI.
     const turno = listarTurnos(tour.id, fecha).find((t) => t.hora === hora);
     if (!turno || !turno.disponible) {
       return fallo(CODIGOS_ERROR.TURNO_NO_DISPONIBLE, {
-        turno: "El turno elegido ya no esta disponible. Elegi otro horario.",
+        turno: "El turno elegido ya no está disponible. Elegí otro horario.",
       });
     }
 
