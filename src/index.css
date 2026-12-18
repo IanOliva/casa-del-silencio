@@ -63,3 +63,7 @@ line-height: 1.45;
   background-image: url("assets/grunge-paper-background.jpg");
   background-size: cover;
 }
+
+@theme {
+  --font-maquina: "JMH-Typewriter", ui-monospace, monospace;
+}

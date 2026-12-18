@@ -1,19 +1,12 @@
-import { Navigate, useNavigate } from "react-router-dom";
-import { useBooking } from "../hooks/useBooking.js";
+import { useNavigate } from "react-router-dom";
 import TourImagen from "../components/TourImagen.jsx";
 import HTMLFlipBook from "react-pageflip";
 import { tours } from "../data/tours";
 
 const Tours = () => {
-  const { cliente, setTourSeleccionado } = useBooking();
   const navigate = useNavigate();
 
-  if (!cliente) return <Navigate to="/" replace />;
-
-  const elegirTour = (tour) => {
-    setTourSeleccionado(tour);
-    navigate(`/tours/${tour.id}`);
-  };
+  const verTour = (tour) => navigate(`/tours/${tour.id}`);
 
   return (
     <section className="w-full h-screen bg-black text-white flex flex-col items-center justify-center gap-8 relative">
@@ -44,9 +37,9 @@ const Tours = () => {
             <p className="text-sm mb-4">{tour.descripcion}</p>
             <button
               className="mt-auto bg-red-700 hover:bg-red-900 px-4 py-2 rounded font-bold"
-              onClick={() => elegirTour(tour)}
+              onClick={() => verTour(tour)}
             >
-              Reservar
+              Ver detalle
             </button>
           </div>
         ))}

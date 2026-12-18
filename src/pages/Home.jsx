@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useBooking } from "../hooks/useBooking.js";
 import LightRays from "../components/LightRays.jsx";
-import { MorphingText } from "../components/MorphingText";
+import { MorphingText } from "../components/MorphingText.jsx";
 
 const Home = () => {
   const [nombre, setNombre] = useState("");
