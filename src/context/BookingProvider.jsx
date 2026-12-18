@@ -1,6 +1,5 @@
-import { createContext, useState } from "react";
-
-export const BookingContext = createContext();
+import { useState } from "react";
+import { BookingContext } from "./BookingContext.js";
 
 export function BookingProvider({ children }) {
   const [cliente, setCliente] = useState(null);
@@ -10,9 +9,12 @@ export function BookingProvider({ children }) {
   return (
     <BookingContext.Provider
       value={{
-        cliente, setCliente,
-        tourSeleccionado, setTourSeleccionado,
-        turnoSeleccionado, setTurnoSeleccionado
+        cliente,
+        setCliente,
+        tourSeleccionado,
+        setTourSeleccionado,
+        turnoSeleccionado,
+        setTurnoSeleccionado,
       }}
     >
       {children}

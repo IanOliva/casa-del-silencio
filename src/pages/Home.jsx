@@ -1,6 +1,6 @@
-import React, { useContext, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { BookingContext } from "../context/BookingContext.jsx";
+import { useBooking } from "../hooks/useBooking.js";
 import LightRays from "../components/LightRays.jsx";
 import { MorphingText } from "../components/MorphingText";
 
@@ -8,7 +8,7 @@ const Home = () => {
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
 
-  const { setCliente } = useContext(BookingContext);
+  const { setCliente } = useBooking();
   const navigate = useNavigate();
 
   const handleSubmit = (e) => {

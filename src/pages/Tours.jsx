@@ -1,14 +1,14 @@
-import { useContext, react } from "react";
-import { BookingContext } from "../context/BookingContext";
 import { Navigate, useNavigate } from "react-router-dom";
+import { useBooking } from "../hooks/useBooking.js";
+import TourImagen from "../components/TourImagen.jsx";
 import HTMLFlipBook from "react-pageflip";
 import { tours } from "../data/tours";
 
 const Tours = () => {
-  const { cliente, setTourSeleccionado } = useContext(BookingContext);
+  const { cliente, setTourSeleccionado } = useBooking();
   const navigate = useNavigate();
 
-  if (!cliente) <Navigate to="/" />;
+  if (!cliente) return <Navigate to="/" replace />;
 
   const elegirTour = (tour) => {
     setTourSeleccionado(tour);
@@ -34,13 +34,12 @@ const Tours = () => {
         {tours.map((tour) => (
           <div
             key={tour.id}
-            className="page bg-[url('src/assets/grunge-paper-background.jpg')] bg-cover text-white p-5 flex flex-col items-center before:content-[''] before:absolute before:inset-0 before:bg-[radial-gradient(circle,transparent_60%,rgba(0,0,0,0.8)_100%)] before:pointer-events-none font-typewriter"
+            className="page pagina-papel text-white p-5 flex flex-col items-center before:content-[''] before:absolute before:inset-0 before:bg-[radial-gradient(circle,transparent_60%,rgba(0,0,0,0.8)_100%)] before:pointer-events-none font-typewriter"
           >
             <h2 className="text-2xl font-bold mb-3 uppercase text-center">{tour.titulo}</h2>
-            <img
-              src={tour.imagen}
-              alt={tour.titulo}
-              className="w-full h-60 object-cover rounded mb-3 filter sepia "
+            <TourImagen
+              tour={tour}
+              className="w-full h-60 object-cover rounded mb-3 filter sepia"
             />
             <p className="text-sm mb-4">{tour.descripcion}</p>
             <button

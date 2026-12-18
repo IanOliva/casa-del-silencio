@@ -58,3 +58,8 @@ line-height: 1.45;
   box-shadow: inset 0 0 80px rgba(0, 0, 0, 1), 0 0 45px rgba(0, 0, 0, 0.8);
   filter: brightness(0.88) contrast(1.1);
 }
+
+.pagina-papel {
+  background-image: url("assets/grunge-paper-background.jpg");
+  background-size: cover;
+}
