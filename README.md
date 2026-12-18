@@ -1,16 +1,58 @@
-# React + Vite
+# La Casa del Silencio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web para reservar turnos en escape rooms de terror. Frontend en React 19, Vite 7,
+React Router 7 y Tailwind CSS 4.
 
-Currently, two official plugins are available:
+> **Estado:** el flujo completo de reserva funciona, pero las reservas se guardan en el
+> navegador (`localStorage`). Para operar de verdad falta un backend; ver el
+> [roadmap](docs/04-roadmap.md).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Cómo ejecutarlo
 
-## React Compiler
+Requiere Node 20.19 o superior (se probó con Node 22).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm ci
+npm run dev          # servidor de desarrollo
+npm run test         # tests en modo watch
+npm run test:run     # tests una sola vez (lo que ejecuta el CI)
+npm run lint
+npm run build
+npm run optimizar:imagenes   # genera versiones .webp livianas de src/assets
+```
 
-## Expanding the ESLint configuration
+## Flujo de la aplicación
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+`/` ingreso (nombre y email) → `/tours` catálogo → `/tours/:id` detalle →
+`/reserva` fecha, horario y jugadores → `/confirmacion` código de reserva.
+
+Cada paso exige el anterior (`src/components/RutasProtegidas.jsx`).
+
+## Estructura
+
+```
+src/
+  config/negocio.js      reglas configurables: horarios, descanso, antelación, días cerrados
+  data/tours.js          catálogo de tours (datos de ejemplo)
+  services/              lógica de reservas, sin React
+    reservasService.js     reglas y validaciones al reservar
+    reservasRepository.js  persistencia (hoy localStorage; reemplazable por una API)
+    turnos.js              generación de horarios
+  utils/                 validadores, fechas y formato
+  context/ hooks/        estado del flujo de reserva (sessionStorage)
+  pages/ components/     interfaz
+docs/                    requisitos, auditoría, plan de pruebas y roadmap
+```
+
+## Configuración del negocio
+
+Los horarios, el descanso entre turnos, la antelación mínima y los días cerrados están en
+`src/config/negocio.js`. Duración, cantidad de jugadores y precio de cada tour están en
+`src/data/tours.js`. **Los valores actuales son de ejemplo.**
+
+## Documentación
+
+1. [Requisitos](docs/01-requisitos.md)
+2. [Auditoría del estado inicial](docs/02-auditoria.md)
+3. [Plan de pruebas](docs/03-plan-de-pruebas.md)
+4. [Roadmap](docs/04-roadmap.md)
