@@ -6,10 +6,12 @@
 // modifica los originales: una vez revisado el resultado, se actualizan las
 // referencias (src/data/tours.js y src/index.css) y se eliminan los originales.
 import { readdir, stat } from "node:fs/promises";
-import { extname, join, parse } from "node:path";
+import { basename, extname, join, parse } from "node:path";
+import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
-const RAIZ = new URL("../src/assets/", import.meta.url).pathname;
+// fileURLToPath resuelve bien las rutas en Windows y los espacios en los nombres.
+const RAIZ = fileURLToPath(new URL("../src/assets/", import.meta.url));
 const EXTENSIONES = new Set([".jpg", ".jpeg", ".png"]);
 const UMBRAL_BYTES = 300 * 1024;
 // Ancho maximo por carpeta: las fotos de tours se muestran como mucho a ~900px.
@@ -35,7 +37,7 @@ for await (const ruta of recorrer(RAIZ)) {
 
   const { dir, name } = parse(ruta);
   const destino = join(dir, `${name}.webp`);
-  const carpeta = dir.split("/").pop();
+  const carpeta = basename(dir);
   const ancho = ANCHO_MAXIMO[carpeta] ?? ANCHO_MAXIMO.default;
 
   await sharp(ruta)
