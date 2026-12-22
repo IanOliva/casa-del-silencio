@@ -33,7 +33,7 @@ line-height: 1.45;
 }
 
 .login-form{
-  background-image: url("/src/assets/login-paper.png");
+  background-image: url("/src/assets/login-paper.webp");
   background-size: cover;
   background-position: center;
   /* sombras */
@@ -43,7 +43,7 @@ line-height: 1.45;
 }
 
 .book-cover {
-  background-image: url("/src/assets/book-cover.jpg");
+  background-image: url("/src/assets/book-cover.webp");
   background-size: cover;
   background-position: center;
   position: relative;
@@ -60,7 +60,7 @@ line-height: 1.45;
 }
 
 .pagina-papel {
-  background-image: url("assets/grunge-paper-background.jpg");
+  background-image: url("assets/grunge-paper-background.webp");
   background-size: cover;
 }
 
